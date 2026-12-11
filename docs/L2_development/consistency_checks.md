@@ -25,7 +25,7 @@ When adding, removing, or renaming a tool, the following items must stay in sync
 ls -la ~/dotfiles/bin/<tool-name>
 
 # Check sidebar entries
-grep -n "fix_filename\|text_converter\|converter" docs/.vitepress/config.mts
+grep -n "<tool-name>" docs/.vitepress/config.mts
 
 # Check docs pages exist
 ls docs/tools/ docs/ja/tools/ docs/zh/tools/
@@ -34,4 +34,6 @@ ls docs/tools/ docs/ja/tools/ docs/zh/tools/
 ## Known Inconsistency Patterns
 
 - Removing a tool: sidebar entries and docs pages often lag behind the script removal → always update `config.mts` and docs in the same PR
+- Directory name vs command name: the command is the script basename, not the directory (e.g. `tools/system_monitor/node-scanner/node-scan.sh` → `node-scan`; `movie-converter/` holds six commands) — name the docs page after the command
+- Scripts without an extension are silently not installed (see `docs/L1_project/project_overview.md`)
 - Renaming a tool: the symlink in `~/dotfiles/bin` retains the old name until `./install.sh uninstall <old-name>` is run
