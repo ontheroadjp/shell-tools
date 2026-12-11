@@ -27,9 +27,9 @@ AI agent guidance for the `ontheroadjp/shell-tools` repository.
 
 ## Local Tooling Environment
 
-Observed by `/init-docs` on 2026-06-19:
+Observed by `/init-docs` on 2026-12-11:
 
-- `gh`: 2.94.0 (`/usr/bin/gh`)
+- `gh`: 2.102.0 (`/usr/bin/gh`)
 - `gh auth`: logged in to github.com as `ontheroadjp` (keyring)
 - `node`: v24.16.0 (via mise)
 - `npm`: 11.13.0 (via mise)

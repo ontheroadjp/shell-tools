@@ -7,15 +7,17 @@
 ./install.sh
 
 # Install a specific tool by name
-./install.sh converter
+./install.sh timer
 
 # List available tools
 ./install.sh list
 
 # Uninstall all symlinks
 ./install.sh uninstall
-./install.sh uninstall converter
+./install.sh uninstall timer
 ```
+
+Tools whose script has no `.sh`/`.zsh`/`.py` extension (`battery`, `get-ssid`, `get-volume`, `ssid`) are not found by `install.sh` (`install.sh:8-9`, `install.sh:168`); install them by manual symlink. A script that is not executable is skipped with a warning (`install.sh:41-44`).
 
 `BIN_DIR` defaults to `~/dotfiles/bin` and can be overridden:
 
@@ -27,7 +29,7 @@ Source: `install.sh:4` (`BIN_DIR="${BIN_DIR:-${HOME}/dotfiles/bin}"`).
 
 ## Running the Docs Site Locally
 
-Prerequisites: Node.js (v20+ recommended, v24.16.0 observed locally via mise), npm.
+Prerequisites: Node.js (v20 in CI, v24.16.0 observed locally via mise), npm 11.13.0 observed locally. Run `node --version` first so mise lazy-loading initializes Node.
 
 ```bash
 npm install          # Install VitePress (first time only)

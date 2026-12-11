@@ -2,7 +2,7 @@
 
 A collection of standalone shell scripts for everyday terminal operations.
 
-## Setup
+## Installation
 
 Create symlinks to `~/dotfiles/bin`:
 
@@ -10,9 +10,9 @@ Create symlinks to `~/dotfiles/bin`:
 ./install.sh
 ```
 
-`~/dotfiles/bin` must be in your `$PATH`.
+`~/dotfiles/bin` must be in your `$PATH`. Only scripts named `*.sh`, `*.zsh` or `*.py` are linked; `battery`, `get-ssid`, `get-volume` and `ssid` have no extension and must be linked manually. Run `./install.sh list` to see installable tools.
 
-## Tools
+## Commands
 
 ### system
 
@@ -23,6 +23,14 @@ Create symlinks to `~/dotfiles/bin`:
 | `get-ssid` | tmux status bar: current Wi-Fi SSID |
 | `get-volume` | tmux status bar: system volume |
 | `ssid` | Display current Wi-Fi SSID |
+
+### system_monitor
+
+| Script | Description |
+|---|---|
+| `cpu-monitor` | Live CPU usage, frequency, temperature and power (Linux) |
+| `node-scan` | LAN device discovery with arp-scan + nmap (Linux, needs sudo) |
+| `wifi-helth-check` | WiFi and network diagnostics |
 
 ### system_utilities
 
@@ -35,7 +43,6 @@ Create symlinks to `~/dotfiles/bin`:
 | `rename` | Rename files/directories: convert full/half-width characters, spaces |
 | `counts` | Count/analyze files and directories by size or type |
 | `numstats` | Basic statistics for a list of numbers |
-| `wifi-helth-check` | WiFi and network diagnostics |
 | `symlink-checker` | Detect and interactively remove broken symlinks |
 
 ### utilities
@@ -74,6 +81,10 @@ Create symlinks to `~/dotfiles/bin`:
 |---|---|
 | `mp4_to_mp3` | Convert MP4 files to MP3 using ffmpeg |
 | `mts_to_mp4` | Convert MTS files in the current directory to H.265 MP4 using ffmpeg |
+| `wmv_to_mp4` | Convert WMV files to MP4 (libx264) |
+| `wmv_to_mp4_vaapi` | Convert WMV files to MP4 via VAAPI GPU encoding |
+| `webp_to_mp4_gpu` | Convert WebP files to MP4 via VAAPI GPU encoding |
+| `find_duplicate_music` | Find duplicate audio files by content hash |
 
 ## Usage
 
@@ -111,7 +122,8 @@ alias calc='noglob calc'
 - bench-suite: `zsh`, `bc`, `python`
 - stock-jp: `python3`, `xlrd==1.2.0` (`pip3 install 'xlrd==1.2.0'`)
 - deepl-translater: `python3`, `pip install -r requirements.txt`
-- multimedia: `ffmpeg`
+- multimedia: `ffmpeg` (`*_vaapi` / `webp_to_mp4_gpu`: a VAAPI GPU at `/dev/dri/renderD128`)
+- node-scan: `arp-scan`, `nmap`, `python3`, `sudo`
 
 ## Data Storage
 
@@ -132,4 +144,5 @@ Each data path can also be overridden via its tool-specific environment variable
 - **No shared library** — tools must not import from each other; each ships everything it needs
 - **Symlink distribution** — `install.sh` creates symlinks in `~/dotfiles/bin`; no package registry
 - **XDG compliance** — tools that write state follow XDG Base Directory spec
+- **Docs in sync** — adding/removing a tool updates the script, docs pages (EN/JA/ZH), the sidebar in `docs/.vitepress/config.mts`, and this README together
 - **Fail-visible** — scripts show usage when called without required arguments; missing external dependencies are reported as errors, not silently ignored

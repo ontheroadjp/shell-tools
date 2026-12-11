@@ -22,12 +22,13 @@ shell-tools/
 │   ├── ja/tools/               # Japanese tool docs
 │   └── zh/tools/               # Chinese tool docs
 └── tools/                      # All scripts live here
-    ├── system/                 # tmux status bar / system info scripts
-    ├── system_utilities/       # File, text, and system utility scripts
-    ├── utilities/              # General-purpose utilities
+    ├── system/                 # tmux status bar / system info scripts (4 of 5 lack an extension → not installed)
+    ├── system_monitor/         # cpu-monitor, node-scanner (command: node-scan), wifi-helth-check
+    ├── system_utilities/       # File, text, benchmark, and symlink utility scripts
+    ├── utilities/              # deduplicate (own docs/ + CLAUDE.md), deepl-translater, templates/archives
     ├── network/                # Network tools
     ├── mini_apps/              # Self-contained application scripts
-    └── multimedia/             # Media conversion scripts
+    └── multimedia/             # movie-converter (ffmpeg wrappers), find_duplicate_music
 ```
 
 ## Tool Directory Layout
@@ -56,5 +57,12 @@ The installer (`install.sh:_find_scripts`) picks up `*.sh`, `*.zsh`, and `*.py` 
 
 ## Inconsistencies to Resolve
 
-- `docs/.vitepress/config.mts` sidebar still references `fix_filename` and `text_converter` (removed); `converter` not yet added — tracked in PR #2
-- `README.md` tool table still lists `fix_filename` / `text_converter` — tracked in PR #2
+Observed at HEAD on 2026-12-11 (checked by comparing `./install.sh list` with `docs/tools|ja/tools|zh/tools` and `docs/.vitepress/config.mts`):
+
+- Tools with **no docs page in any locale** and no sidebar entry: `calc`, `cpu-monitor`, `node-scan`, `find_duplicate_music`, `deduplicate`. The multimedia scripts (`mp4_to_mp3`, `mts_to_mp4`, `webp_to_mp4_gpu`, `wmv_to_mp4`, `wmv_to_mp4_vaapi`) are covered only by the single `movie-converter` page.
+- Orphan pages not in the sidebar: `docs/tools/fix_filename.md`, `docs/tools/text_converter.md` and their `zh/` copies (no `ja/` copy; `ja/tools` has 28 pages vs 30 in `tools/` and `zh/tools`). The tools themselves no longer exist.
+- `wifi-helth-check` is listed under "System Utilities" in the sidebar (`config.mts:24`) although the tool moved to `tools/system_monitor/`; `deduplicate` is absent from the sidebar's Utilities group (`config.mts:28-33`).
+- `docs/L3_implementation/tools/multimedia/movie-converter/` holds per-file L3 docs for only `mts_to_mp4.sh` and `wmv_to_mp4_vaapi.sh`.
+- `docs/L0_concept/policy.md` still names `char-converter/converter.sh` as an example, which does not exist in `tools/`. L0 is user-managed and was not modified; see unconfirmed items in the PR.
+
+These are outside the scope of `/init-docs` (docs/tools pages and sidebar are fixed through `/work` per tool).
