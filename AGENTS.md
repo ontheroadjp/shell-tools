@@ -1,4 +1,4 @@
-# CLAUDE.md — Shell Tools
+# AGENTS.md — Shell Tools
 
 AI agent guidance for the `ontheroadjp/shell-tools` repository.
 
@@ -20,9 +20,9 @@ AI agent guidance for the `ontheroadjp/shell-tools` repository.
 ## Custom Command Usage (AI Workflow)
 
 - **`/work`**: entry point for all implementation tasks — routes to `/task` or `/patch` automatically
-- **`/task`**: docs-changing implementation — issue → branch → impl → draft PR → `/docs-sync`
-- **`/patch`**: lightweight fix without docs change — branch → commit; user merges to main
-- **`/docs-sync`**: syncs docs after implementation; publishes draft PR. Requires `docs/.ai/repo.profile.json`. HARD STOPs if repo profile is missing → run `/init-docs` first
+- **`/task`**: docs-changing implementation — issue → branch → impl → `/docs-sync` → ready PR (`/git-pr`) → review → squash merge
+- **`/patch`**: lightweight fix without docs change — no issue; branch → commit → ready PR (`/git-pr`) → CI, plus review unless the change is small and unprotected → squash merge
+- **`/docs-sync`**: syncs docs after implementation; push and PR creation are handled by `/git-pr`. Requires `docs/.ai/repo.profile.json`; if it is missing, stops and asks you to run `/init-docs` first. On a HARD STOP (large structural change), runs `/init-docs` in documentation-only mode automatically
 - **`/init-docs`**: full repo observation and doc rebuild. Run when `/docs-sync` can't explain the current structure
 
 ## Local Tooling Environment
