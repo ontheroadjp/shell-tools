@@ -23,7 +23,7 @@ A curated collection of standalone shell scripts for everyday terminal use, dist
 |---|---|---|
 | system | `tools/system/` | tmux status bar integrations, system info |
 | system_utilities | `tools/system_utilities/` | file/text processing, benchmarking, network diagnostics |
-| system_monitor | `tools/system_monitor/` | CPU / LAN / Wi-Fi monitoring and diagnostics |
+| system_monitor | `tools/system_monitor/` | AI usage limits, CPU / LAN / Wi-Fi monitoring and diagnostics |
 | utilities | `tools/utilities/` | translation, deduplication, non-installed template archives |
 | network | `tools/network/` | link extraction, batch download |
 | mini_apps | `tools/mini_apps/` | self-contained apps (weather, calendar, stock, etc.) |

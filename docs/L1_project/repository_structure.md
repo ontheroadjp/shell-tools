@@ -21,9 +21,10 @@ shell-tools/
 │   ├── tools/                  # English tool docs (one .md per tool)
 │   ├── ja/tools/               # Japanese tool docs
 │   └── zh/tools/               # Chinese tool docs
+├── tests/                      # CLI behavior tests
 └── tools/                      # All scripts live here
     ├── system/                 # tmux status bar / system info scripts (4 of 5 lack an extension → not installed)
-    ├── system_monitor/         # cpu-monitor, node-scanner (command: node-scan), wifi-helth-check
+    ├── system_monitor/         # ai-usage, cpu-monitor, node-scanner (command: node-scan), wifi-helth-check
     ├── system_utilities/       # File, text, benchmark, and symlink utility scripts
     ├── utilities/              # deduplicate (own docs/ + CLAUDE.md), deepl-translater, templates/archives
     ├── network/                # Network tools

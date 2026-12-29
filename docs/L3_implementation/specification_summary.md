@@ -67,6 +67,7 @@ Plain-text rule files for sed-based substitution. Format: `pattern,replacement` 
 
 | Command | Script | Behavior | Requirements |
 |---|---|---|---|
+| `ai-usage` | `ai-usage/ai-usage.py` | Queries Claude /usage, Codex app-server and agy usage concurrently (15 s each). Shows percentages and local resets, exits 1 on partial or total failure, 2 on invalid arguments. | Python 3.9+, system time zone data, signed-in CLIs |
 | `cpu-monitor` | `cpu-monitor/cpu-monitor.sh` | Live CPU usage (`/proc/stat`), frequency, temperature, Turbo status, RAPL power; optional `[interval_seconds]` 0.1–3600, default 1 (`cpu-monitor.sh:8-20`). Uses `lscpu` (`:28`). Linux only | `README.md` of the tool targets a ThinkPad T480s |
 | `node-scan` | `node-scanner/node-scan.sh` | LAN discovery: runs `arp-scan` and `nmap -sn` in parallel, merges by IP, resolves hostnames; `-i <iface>`, `--csv` (`node-scan.sh:5-37`, `:74-83`). Needs `sudo` (`:72`) | `ip`, `nmap`, `arp-scan`, `python3` (`:39`) |
 | `wifi-helth-check` | `wifi-helth-check/wifi-helth-check.sh` (+ `.fnc`) | Wi-Fi / network diagnostics | see tool README |
