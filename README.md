@@ -28,6 +28,7 @@ Create symlinks to `~/dotfiles/bin`:
 
 | Script | Description |
 |---|---|
+| `ai-usage` | Claude, Codex and agy usage percentages and local reset times |
 | `cpu-monitor` | Live CPU usage, frequency, temperature and power (Linux) |
 | `node-scan` | LAN device discovery with arp-scan + nmap (Linux, needs sudo) |
 | `wifi-helth-check` | WiFi and network diagnostics |
@@ -123,6 +124,7 @@ alias calc='noglob calc'
 - stock-jp: `python3`, `xlrd==1.2.0` (`pip3 install 'xlrd==1.2.0'`)
 - deepl-translater: `python3`, `pip install -r requirements.txt`
 - multimedia: `ffmpeg` (`*_vaapi` / `webp_to_mp4_gpu`: a VAAPI GPU at `/dev/dri/renderD128`)
+- ai-usage: Python 3.9+, system time zone data and signed-in `claude`, `codex`, `agy` CLIs
 - node-scan: `arp-scan`, `nmap`, `python3`, `sudo`
 
 ## Data Storage

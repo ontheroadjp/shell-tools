@@ -13,6 +13,7 @@
     "structure": "docs/L1_project/repository_structure.md"
   },
   "commands": {
+    "test_ai_usage": "python3 -B -m unittest discover -s tests -p 'test_ai_usage.py' -v",
     "install_all": "./install.sh",
     "install_named": "./install.sh <name>",
     "install_list": "./install.sh list",
