@@ -57,16 +57,16 @@ def claude_date(text: str, now: datetime) -> datetime:
         raise ValueError
     local = now.astimezone(ZoneInfo(zone))
     hours = int(hour) % 12 + (12 if period == "pm" else 0)
-    # A yearless January reset can belong to the following year.
-    for candidate in ([int(year)] if year else [local.year, local.year + 1]):
+    # Cached usage can show a just-passed reset, even across New Year.
+    resets = []
+    for candidate in ([int(year)] if year else [local.year - 1, local.year, local.year + 1]):
         try:
             reset = datetime(candidate, MONTHS.index(month) + 1, int(day),
                              hours, int(minute or 0), tzinfo=local.tzinfo)
         except ValueError:
-            continue  # February 29 may exist only in the next year.
-        if year or reset >= local.replace(second=0, microsecond=0):
-            return reset
-    raise ValueError
+            continue  # February 29 only exists in leap years.
+        resets.append(reset)
+    return min(resets, key=lambda reset: abs(reset - now))
 
 
 def claude(data: dict) -> list[Usage]:

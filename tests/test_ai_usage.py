@@ -80,6 +80,13 @@ class UsageTest(unittest.TestCase):
         now = datetime(2031, 12, 29, tzinfo=timezone.utc)
         self.assertEqual(parse("Jan 2, 12am (UTC)", now), datetime(2032, 1, 2, tzinfo=timezone.utc))
         self.assertEqual(parse("Dec 31, 1:05pm (UTC)", now), datetime(2031, 12, 31, 13, 5, tzinfo=timezone.utc))
+        for text, current, expected in (
+            ("Dec 30, 8:40am (Asia/Tokyo)", "2026-12-29T23:41:00+00:00", "2026-12-30T08:40:00+09:00"),
+            ("Dec 31, 11:59pm (UTC)", "2027-01-01T00:00:30+00:00", "2026-12-31T23:59:00+00:00"),
+            ("Feb 29, 12pm (UTC)", "2031-12-31T00:00:00+00:00", "2032-02-29T12:00:00+00:00"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(parse(text, datetime.fromisoformat(current)).isoformat(), expected)
 
     def test_invalid_responses(self) -> None:
         for data in ({"result": "none"}, {"result": "Current session: 8% used resets bad"},
